@@ -268,6 +268,16 @@ select {
 .row.plus .v { color: var(--good); }
 .hidden { display: none !important; }
 
+/* 자격 판정 배지 */
+.verdict {
+  display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px;
+  font-size: 13.5px; font-weight: 700; border-radius: 99px; padding: 6px 13px;
+  border: 1px solid var(--line-strong); background: var(--bg-soft); color: var(--text-soft);
+}
+.verdict::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.verdict.ok { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.verdict.no { background: var(--warn-soft); border-color: var(--danger); color: var(--danger); }
+
 /* tables */
 .table-scroll { overflow-x: auto; margin: 8px 0 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--surface); }
