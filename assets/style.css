@@ -357,8 +357,79 @@ details .a p:last-child { margin-bottom: 0; }
   section { padding: 18px 0; }
 }
 
+/* ---------- 운영자 유료 자료 안내 ---------- */
+.offer {
+  margin: 28px 0 10px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.offer-kicker {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: var(--bg-soft);
+  border-radius: 99px;
+}
+.offer-title {
+  margin: 0 0 6px;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.offer-lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.offer-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.offer-list li { margin: 0; }
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  padding: 14px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.offer-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.offer-meta { font-size: 12px; font-weight: 700; color: var(--accent); }
+.offer-name { font-size: 15px; line-height: 1.4; letter-spacing: -0.01em; }
+.offer-desc { flex: 1; font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+.offer-go { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent); }
+
+@media (max-width: 720px) {
+  .offer { padding: 16px; }
+  .offer-list { grid-template-columns: 1fr; }
+}
+
 @media print {
-  .site-header, .site-footer, .calc-actions, .toast, .related, .nav { display: none !important; }
+  .site-header, .site-footer, .calc-actions, .toast, .related, .nav, .offer { display: none !important; }
   body { background: #fff; }
   .card, .calc, .result { box-shadow: none; }
 }
