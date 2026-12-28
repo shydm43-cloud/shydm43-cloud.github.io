@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 장보기 영수증 — 상황과 예산으로 짜는 첫 장보기</title>
+<meta name="description" content="자취 시작, 신혼집, 아기 첫 달, 부모님 선물. 상황과 예산을 고르면 AI 추천 브랜드로 장보기 목록과 예산 배분을 영수증으로 만들어 드립니다.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>AI 장보기 영수증</div>
+  <p class="source">추천 데이터 출처: <a href="https://www.genrank.com/ko-kr/contest" target="_blank" rel="noopener">GenRank.com</a></p>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">처음 사는 물건, 어디서부터 사야 할지 막막할 때</p>
+    <h1>상황과 예산만 고르세요.<br>장보기 목록은 영수증으로 뽑아 드립니다.</h1>
+    <p class="lede">AI가 자주 추천하는 브랜드를 카테고리별로 골라, 예산 안에서 항목마다 얼마를 쓰면 되는지까지 나눠 드립니다.</p>
+  </section>
+
+  <section class="controls" aria-label="장보기 조건">
+    <div class="field">
+      <span class="label" id="situation-label">어떤 상황인가요?</span>
+      <div class="situations" role="radiogroup" aria-labelledby="situation-label" id="situations"></div>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label class="label" for="budget">예산</label>
+        <output id="budget-out" for="budget"></output>
+      </div>
+      <input type="range" id="budget" min="100000" max="3000000" step="10000" value="500000">
+      <div class="scale"><span>10만 원</span><span>300만 원</span></div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="style-label">어떻게 나눌까요?</span>
+      <div class="styles" role="radiogroup" aria-labelledby="style-label" id="styles"></div>
+    </div>
+  </section>
+
+  <section class="receipt-wrap" aria-live="polite">
+    <article class="receipt" id="receipt">
+      <div class="receipt-head">
+        <p class="receipt-title">AI 장보기 영수증</p>
+        <p class="receipt-meta" id="receipt-meta"></p>
+      </div>
+      <div class="rule"></div>
+      <ul class="items" id="items"></ul>
+      <div class="rule dashed"></div>
+      <div class="total-row"><span>합계</span><strong id="total"></strong></div>
+      <p class="receipt-note" id="receipt-note"></p>
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="receipt-foot">출처: GenRank.com · <span id="measured"></span></p>
+    </article>
+
+    <div class="actions">
+      <button type="button" id="share" class="primary">이 영수증 링크 복사하기</button>
+      <button type="button" id="print" class="ghost">인쇄 / PDF 저장</button>
+      <p class="share-status" id="share-status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>이렇게 만들었습니다</h2>
+    <ol>
+      <li><strong>상황별 카테고리</strong> — 자취·신혼·아기·부모님 선물마다 꼭 필요한 카테고리만 골랐습니다.</li>
+      <li><strong>AI 추천 브랜드</strong> — GenRank에서 AI가 자주 추천하는 브랜드를 항목마다 붙입니다.</li>
+      <li><strong>예산 배분</strong> — 합계가 예산과 정확히 맞도록 항목별 금액을 나눕니다. 우선순위를 바꾸면 배분이 달라집니다.</li>
+    </ol>
+    <p class="sample-note" id="sample-note"></p>
+  </section>
+</main>
+
+<footer>
+  <p>가격은 실제 판매가가 아니라 예산 배분 예시입니다. 구매 전 각 브랜드에서 가격과 조건을 확인하세요.</p>
+</footer>
+
+<script src="config.example.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
